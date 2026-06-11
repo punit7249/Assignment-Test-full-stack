@@ -106,10 +106,10 @@ export const ResponsesPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
 
   return (
     <div className="animate-fade-up">
-      <header className="flex flex-col gap-3 border-b border-neutral-800 bg-[#2b2c28] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white/80 px-6 py-5 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-black text-white">Responses</h2>
-          <p className="text-sm font-semibold text-neutral-400">
+          <h2 className="text-2xl font-black text-slate-950">Responses</h2>
+          <p className="text-sm font-semibold text-slate-500">
             {data?.form.title || "Select a form"} {data ? `- ${data.pagination.total} entries` : ""}
           </p>
         </div>
@@ -129,15 +129,15 @@ export const ResponsesPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
         </div>
       </header>
 
-      <div className="p-5">
-        <div className="mb-4 flex gap-4 overflow-x-auto border-b border-neutral-800">
+      <div className="mx-auto max-w-7xl p-6">
+        <div className="mb-4 flex gap-3 overflow-x-auto border-b border-slate-200">
           {forms.map((form) => (
             <button
               key={form._id}
               type="button"
               onClick={() => onSelectSlug(form.slug)}
               className={`shrink-0 border-b-2 px-3 pb-2 text-sm font-black transition ${
-                slug === form.slug ? "border-white text-white" : "border-transparent text-neutral-400 hover:text-white"
+                slug === form.slug ? "border-sky-700 text-sky-800" : "border-transparent text-slate-500 hover:text-slate-950"
               }`}
             >
               {form.title} ({countForForm(form.slug, form.responseCount || 0)})
@@ -151,29 +151,29 @@ export const ResponsesPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
           <EmptyState title="No responses found" description="Try a different search term or collect more submissions." />
         ) : null}
         {data && data.responses.length > 0 ? (
-          <Card className="overflow-hidden border-neutral-800 bg-transparent p-0">
+          <Card className="overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-neutral-800 text-sm">
-                <thead className="bg-[#11110f]">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="bg-slate-50">
                   <tr>
-                    <th className="whitespace-nowrap px-4 py-3 text-left font-black text-neutral-300">Submitted</th>
+                    <th className="whitespace-nowrap px-4 py-3 text-left font-black text-slate-600">Submitted</th>
                     {data.form.fields.map((field) => (
-                      <th key={field.name} className="whitespace-nowrap px-4 py-3 text-left font-black text-neutral-300">
+                      <th key={field.name} className="whitespace-nowrap px-4 py-3 text-left font-black text-slate-600">
                         {field.label}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800 bg-[#11110f]">
+                <tbody className="divide-y divide-slate-100 bg-white">
                   {data.responses.map((response) => (
-                    <tr key={response._id} className="transition hover:bg-[#20211d]">
-                      <td className="whitespace-nowrap px-4 py-3 font-semibold text-neutral-400">
+                    <tr key={response._id} className="transition hover:bg-sky-50/50">
+                      <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-500">
                         {formatSubmittedAt(response.submittedAt)}
                       </td>
                       {data.form.fields.map((field) => (
-                        <td key={field.name} className="max-w-72 px-4 py-3 font-bold text-neutral-100">
+                        <td key={field.name} className="max-w-72 px-4 py-3 font-bold text-slate-800">
                           {field.type === "select" ? (
-                            <span className="rounded-full bg-blue-500/20 px-3 py-1 text-xs text-blue-200">
+                            <span className="rounded-full bg-sky-100 px-3 py-1 text-xs text-sky-800">
                               {formatAnswer(response.answers[field.name])}
                             </span>
                           ) : (
@@ -186,7 +186,7 @@ export const ResponsesPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
                 </tbody>
               </table>
             </div>
-            <div className="flex flex-col gap-3 border-t border-neutral-800 px-4 py-3 text-sm font-semibold text-neutral-300 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 Showing page {data.pagination.page} of {data.pagination.totalPages} ({data.pagination.total} total)
               </span>

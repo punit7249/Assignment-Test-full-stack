@@ -45,25 +45,25 @@ export const PublicFormPage = ({ slug, onBack }: { slug: string; onBack: () => v
 
   return (
     <div className="animate-fade-up">
-      <header className="flex flex-col gap-3 border-b border-neutral-800 bg-[#2b2c28] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white/80 px-6 py-5 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-lg font-black text-white">{form.title}</h1>
-          <p className="text-sm font-semibold text-neutral-400">Public form · Ready for responses</p>
+          <h1 className="text-2xl font-black text-slate-950">{form.title}</h1>
+          <p className="text-sm font-semibold text-slate-500">Public form - Ready for responses</p>
         </div>
-        <span className="w-fit rounded-full bg-lime-500/15 px-3 py-1 text-xs font-black text-lime-400">Live</span>
+        <span className="w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-700">Live</span>
       </header>
 
-      <div className="mx-auto max-w-2xl space-y-5 p-5">
+      <div className="mx-auto max-w-2xl space-y-5 p-6">
         <Button variant="secondary" icon={<ArrowLeft className="h-4 w-4" />} onClick={onBack}>
           Back
         </Button>
         <Card className="space-y-5">
           <div>
-            <p className="text-sm font-black text-neutral-300">{form.description || "Fill in your details below."}</p>
+            <p className="text-sm font-black text-slate-700">{form.description || "Fill in your details below."}</p>
           </div>
 
           {success ? (
-            <div className="rounded-md border border-lime-500/30 bg-lime-500/10 px-4 py-5 text-lime-100">
+            <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-5 text-emerald-800">
               <CheckCircle2 className="mb-2 h-6 w-6" />
               <p className="font-bold">Response submitted successfully.</p>
               <p className="text-sm">The analytics dashboard has been updated.</p>

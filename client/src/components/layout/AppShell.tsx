@@ -29,16 +29,17 @@ export const AppShell = ({
   const Sidebar = ({ mobile = false }: { mobile?: boolean }) => (
     <aside
       className={cn(
-        "border-neutral-700 bg-[#2e302d]",
+        "border-slate-200 bg-white/95",
         mobile ? "w-full border-b" : "hidden h-full border-r lg:block"
       )}
     >
       {!mobile ? (
-        <div className="flex items-start justify-between px-5 py-5">
-          <p className="text-base font-black leading-none text-white">FormFlow</p>
+        <div className="px-5 py-6">
+          <p className="text-xl font-black leading-none text-slate-950">FormFlow</p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-wider text-sky-700">Workspace</p>
         </div>
       ) : null}
-      <nav className="space-y-1 border-t border-neutral-700 py-3">
+      <nav className="space-y-1 border-t border-slate-100 p-3">
         {navItems.map((item) => {
           const active = activeView === item.view;
           return (
@@ -47,11 +48,11 @@ export const AppShell = ({
               type="button"
               onClick={() => navigate(item.view)}
               className={cn(
-                "flex w-full items-center gap-3 px-5 py-2.5 text-left text-sm font-bold transition",
-                active ? "bg-[#242521] text-white" : "text-neutral-200 hover:bg-[#282a26] hover:text-white"
+                "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-bold transition",
+                active ? "bg-sky-50 text-sky-800 ring-1 ring-sky-100" : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
               )}
             >
-              <span className={active ? "text-white" : "text-lime-100"}>{item.icon}</span>
+              <span className={active ? "text-sky-700" : "text-slate-400"}>{item.icon}</span>
               {item.label}
             </button>
           );
@@ -61,22 +62,22 @@ export const AppShell = ({
   );
 
   return (
-    <div className="min-h-screen w-full bg-[#171715] text-neutral-100">
-      <div className="grid min-h-screen w-full overflow-hidden border-neutral-800 bg-[#11110f] shadow-2xl shadow-black/30 lg:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="min-h-screen w-full bg-transparent text-slate-900">
+      <div className="grid min-h-screen w-full overflow-hidden lg:grid-cols-[260px_minmax(0,1fr)]">
         <Sidebar />
-        <section className="min-w-0 bg-[#11110f]">
-          <div className="flex items-center gap-3 border-b border-neutral-800 bg-[#2b2c28] px-4 py-3 lg:hidden">
+        <section className="min-w-0">
+          <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
             <button
               type="button"
               onClick={() => setSidebarOpen((current) => !current)}
-              className="rounded-md border border-neutral-700 p-2 text-neutral-100 hover:bg-neutral-800"
+              className="rounded-md border border-slate-200 bg-white p-2 text-slate-700 shadow-sm hover:bg-slate-50"
               aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
             >
               {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <div>
-              <p className="text-base font-black leading-none text-white">FormFlow</p>
-              <p className="text-xs font-semibold text-lime-100">Admin panel</p>
+              <p className="text-base font-black leading-none text-slate-950">FormFlow</p>
+              <p className="text-xs font-semibold text-sky-700">Workspace</p>
             </div>
           </div>
           {sidebarOpen ? <div className="lg:hidden"><Sidebar mobile /></div> : null}

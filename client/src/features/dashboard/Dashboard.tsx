@@ -29,11 +29,11 @@ export const Dashboard = ({
 
   return (
     <div className="animate-fade-up">
-      <header className="flex flex-col gap-3 border-b border-neutral-800 bg-[#2b2c28] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white/80 px-6 py-5 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-lg font-black text-white">All forms</h1>
-          <p className="text-sm font-semibold text-neutral-400">
-            {forms.length} forms · {totalResponses} total responses
+          <h1 className="text-2xl font-black text-slate-950">All forms</h1>
+          <p className="text-sm font-semibold text-slate-500">
+            {forms.length} forms - {totalResponses} total responses
           </p>
         </div>
         <Button variant="secondary" icon={<FilePlus2 className="h-4 w-4" />} onClick={onOpenBuilder}>
@@ -41,35 +41,35 @@ export const Dashboard = ({
         </Button>
       </header>
 
-      <div className="space-y-5 p-5">
+      <div className="mx-auto max-w-7xl space-y-5 p-6">
         <section className="grid gap-3 md:grid-cols-3">
-          <Card className="bg-[#242520]">
-            <p className="text-3xl font-black text-white">{forms.length}</p>
-            <p className="text-sm font-bold text-neutral-300">Active forms</p>
-            <p className="text-xs font-bold text-lime-400">All published</p>
+          <Card className="border-sky-100 bg-sky-50/70">
+            <p className="text-3xl font-black text-slate-950">{forms.length}</p>
+            <p className="text-sm font-bold text-slate-700">Active forms</p>
+            <p className="text-xs font-bold text-sky-700">All published</p>
           </Card>
-          <Card className="bg-[#242520]">
-            <p className="text-3xl font-black text-white">{totalResponses}</p>
-            <p className="text-sm font-bold text-neutral-300">Total responses</p>
-            <p className="text-xs font-bold text-lime-400">Live</p>
+          <Card className="border-emerald-100 bg-emerald-50/70">
+            <p className="text-3xl font-black text-slate-950">{totalResponses}</p>
+            <p className="text-sm font-bold text-slate-700">Total responses</p>
+            <p className="text-xs font-bold text-emerald-700">Live</p>
           </Card>
-          <Card className="bg-[#242520]">
-            <p className="text-3xl font-black text-white">{average}</p>
-            <p className="text-sm font-bold text-neutral-300">Avg per form</p>
-            <p className="text-xs font-bold text-neutral-500">Dynamic count</p>
+          <Card className="border-amber-100 bg-amber-50/70">
+            <p className="text-3xl font-black text-slate-950">{average}</p>
+            <p className="text-sm font-bold text-slate-700">Avg per form</p>
+            <p className="text-xs font-bold text-amber-700">Dynamic count</p>
           </Card>
         </section>
 
         {forms.length === 0 ? (
           <EmptyState title="No forms yet" description="Create your first reusable form schema from the builder." />
         ) : (
-          <section className="space-y-2">
+          <section className="grid gap-3 xl:grid-cols-2">
             {forms.map((form) => {
               const shareUrl = `${window.location.origin}/forms/${form.slug}`;
               return (
                 <article
                   key={form._id}
-                  className="flex flex-col gap-3 rounded-lg border border-neutral-700 bg-[#2d2e2a] px-4 py-3 transition hover:border-neutral-500 hover:bg-[#333530] sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/70 transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md hover:shadow-slate-200 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <button
                     type="button"
@@ -79,18 +79,18 @@ export const Dashboard = ({
                       onOpenPublic(form.slug);
                     }}
                   >
-                    <h2 className="truncate text-base font-black text-white">{form.title}</h2>
-                    <p className="text-sm font-semibold text-neutral-400">
-                      {form.fields.length} fields · {Array.from(new Set(form.fields.map((field) => field.type))).join(", ")}
+                    <h2 className="truncate text-base font-black text-slate-950">{form.title}</h2>
+                    <p className="text-sm font-semibold text-slate-500">
+                      {form.fields.length} fields - {Array.from(new Set(form.fields.map((field) => field.type))).join(", ")}
                     </p>
                   </button>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-neutral-600 px-3 py-1 text-xs font-black text-neutral-200">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-black text-slate-700">
                       {form.responseCount || 0} responses
                     </span>
                     <button
                       type="button"
-                      className="rounded-md p-2 text-neutral-300 transition hover:bg-neutral-700 hover:text-white"
+                      className="rounded-md p-2 text-slate-500 transition hover:bg-sky-50 hover:text-sky-700"
                       onClick={() => {
                         onOpenAnalytics(form.slug);
                       }}
@@ -100,7 +100,7 @@ export const Dashboard = ({
                     </button>
                     <button
                       type="button"
-                      className="rounded-md p-2 text-neutral-300 transition hover:bg-neutral-700 hover:text-white"
+                      className="rounded-md p-2 text-slate-500 transition hover:bg-sky-50 hover:text-sky-700"
                       onClick={() => {
                         navigator.clipboard.writeText(shareUrl);
                         toast.success("Share link copied");
@@ -111,7 +111,7 @@ export const Dashboard = ({
                     </button>
                     <button
                       type="button"
-                      className="rounded-md p-2 text-neutral-300 transition hover:bg-neutral-700 hover:text-white"
+                      className="rounded-md p-2 text-slate-500 transition hover:bg-sky-50 hover:text-sky-700"
                       onClick={() => {
                         onOpenResponses(form.slug);
                       }}

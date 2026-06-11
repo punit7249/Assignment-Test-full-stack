@@ -23,7 +23,7 @@ export const DynamicField = ({
               <label
                 key={option}
                 className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition ${
-                  checked ? "border-emerald-400 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-white"
+                  checked ? "border-sky-300 bg-sky-50 text-sky-800" : "border-slate-200 bg-white text-slate-700"
                 }`}
               >
                 <input

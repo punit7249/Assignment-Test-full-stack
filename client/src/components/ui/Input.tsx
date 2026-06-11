@@ -9,14 +9,14 @@ type FieldShellProps = {
 
 export const FieldShell = ({ label, error, children }: FieldShellProps) => (
   <label className="block space-y-2">
-    <span className="text-sm font-semibold text-neutral-300">{label}</span>
+    <span className="text-sm font-semibold text-slate-700">{label}</span>
     {children}
     {error ? <span className="block text-sm text-rose-600">{error}</span> : null}
   </label>
 );
 
 const base =
-  "w-full rounded-md border border-neutral-600 bg-[#23241f] px-3 py-2.5 text-sm text-neutral-100 outline-none transition placeholder:text-neutral-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30";
+  "w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100";
 
 export const Input = ({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) => (
   <input className={cn(base, className)} {...props} />

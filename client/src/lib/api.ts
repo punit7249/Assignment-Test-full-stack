@@ -1,8 +1,14 @@
 import axios from "axios";
 import type { Analytics, DynamicForm, FormResponse } from "../types/form";
 
+const rawApiUrl =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "https://dynamic-form-builder-api.onrender.com" : "/api");
+const trimmedApiUrl = rawApiUrl.replace(/\/+$/, "");
+const baseURL = trimmedApiUrl.endsWith("/api") ? trimmedApiUrl : `${trimmedApiUrl}/api`;
+
 export const api = axios.create({
-  baseURL: "/api",
+  baseURL,
 });
 
 export type CreateFormPayload = {

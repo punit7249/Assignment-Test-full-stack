@@ -43,10 +43,10 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
 
   return (
     <div className="animate-fade-up">
-      <header className="flex flex-col gap-3 border-b border-neutral-800 bg-[#2b2c28] px-5 py-4 xl:flex-row xl:items-center xl:justify-between">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white/80 px-6 py-5 backdrop-blur xl:flex-row xl:items-center xl:justify-between">
         <div>
-          <h2 className="text-xl font-black text-white">Analytics</h2>
-          <p className="text-sm font-semibold text-neutral-400">{data?.form.title || "Choose a form to inspect live metrics"}</p>
+          <h2 className="text-2xl font-black text-slate-950">Analytics</h2>
+          <p className="text-sm font-semibold text-slate-500">{data?.form.title || "Choose a form to inspect live metrics"}</p>
         </div>
         <div className="flex w-full flex-col gap-2 sm:flex-row xl:w-auto">
           <div className="min-w-72">
@@ -56,7 +56,7 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
             type="button"
             onClick={() => analyticsQuery.refetch()}
             disabled={!slug || analyticsQuery.isFetching}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-neutral-700 px-3 text-sm font-bold text-neutral-200 transition hover:bg-neutral-800 disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${analyticsQuery.isFetching ? "animate-spin" : ""}`} />
             Refresh
@@ -64,40 +64,40 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
         </div>
       </header>
 
-      <div className="space-y-5 p-5">
+      <div className="mx-auto max-w-7xl space-y-5 p-6">
         {!slug ? <EmptyState title="Choose a form" description="Select a form to view response trends and field insights." /> : null}
         {slug && analyticsQuery.isLoading ? <LoadingState label="Loading analytics" /> : null}
 
         {data && analytics ? (
           <>
             <section className="grid gap-4 lg:grid-cols-4">
-              <Card className="relative overflow-hidden bg-[#22231f]">
-                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-blue-500/10" />
-                <Activity className="mb-5 h-5 w-5 text-blue-300" />
-                <p className="text-4xl font-black text-white">{analytics.totalResponses}</p>
-                <p className="text-sm font-bold text-neutral-300">Total responses</p>
-                <p className="text-xs font-bold text-lime-400">Backend generated</p>
+              <Card className="relative overflow-hidden border-sky-100 bg-sky-50/70">
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-sky-200/50" />
+                <Activity className="mb-5 h-5 w-5 text-sky-700" />
+                <p className="text-4xl font-black text-slate-950">{analytics.totalResponses}</p>
+                <p className="text-sm font-bold text-slate-700">Total responses</p>
+                <p className="text-xs font-bold text-sky-700">Backend generated</p>
               </Card>
-              <Card className="relative overflow-hidden bg-[#22231f]">
-                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-lime-500/10" />
-                <MousePointer2 className="mb-5 h-5 w-5 text-lime-300" />
-                <p className="truncate text-4xl font-black text-white">{topSelect?.option || "-"}</p>
-                <p className="text-sm font-bold text-neutral-300">Top selected option</p>
-                <p className="text-xs font-bold text-lime-400">{topSelect ? `${topSelect.count} selections` : "No select data"}</p>
+              <Card className="relative overflow-hidden border-emerald-100 bg-emerald-50/70">
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-emerald-200/50" />
+                <MousePointer2 className="mb-5 h-5 w-5 text-emerald-700" />
+                <p className="truncate text-4xl font-black text-slate-950">{topSelect?.option || "-"}</p>
+                <p className="text-sm font-bold text-slate-700">Top selected option</p>
+                <p className="text-xs font-bold text-emerald-700">{topSelect ? `${topSelect.count} selections` : "No select data"}</p>
               </Card>
-              <Card className="relative overflow-hidden bg-[#22231f]">
-                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-amber-500/10" />
-                <Calculator className="mb-5 h-5 w-5 text-amber-300" />
-                <p className="text-4xl font-black text-white">{firstAverage?.average ?? "-"}</p>
-                <p className="text-sm font-bold text-neutral-300">{firstAverage?.label || "Numeric average"}</p>
-                <p className="text-xs font-bold text-neutral-500">{firstAverage ? `${firstAverage.count} values` : "No number field"}</p>
+              <Card className="relative overflow-hidden border-amber-100 bg-amber-50/70">
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-amber-200/50" />
+                <Calculator className="mb-5 h-5 w-5 text-amber-700" />
+                <p className="text-4xl font-black text-slate-950">{firstAverage?.average ?? "-"}</p>
+                <p className="text-sm font-bold text-slate-700">{firstAverage?.label || "Numeric average"}</p>
+                <p className="text-xs font-bold text-slate-500">{firstAverage ? `${firstAverage.count} values` : "No number field"}</p>
               </Card>
-              <Card className="relative overflow-hidden bg-[#22231f]">
-                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-purple-500/10" />
-                <BarChart3 className="mb-5 h-5 w-5 text-purple-300" />
-                <p className="text-4xl font-black text-white">{analytics.selectDistributions.length}</p>
-                <p className="text-sm font-bold text-neutral-300">Select fields</p>
-                <p className="text-xs font-bold text-neutral-500">{analytics.numberAverages.length} number fields</p>
+              <Card className="relative overflow-hidden border-violet-100 bg-violet-50/70">
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-violet-200/50" />
+                <BarChart3 className="mb-5 h-5 w-5 text-violet-700" />
+                <p className="text-4xl font-black text-slate-950">{analytics.selectDistributions.length}</p>
+                <p className="text-sm font-bold text-slate-700">Select fields</p>
+                <p className="text-xs font-bold text-slate-500">{analytics.numberAverages.length} number fields</p>
               </Card>
             </section>
 
@@ -117,25 +117,25 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
                   <Card key={field.fieldName} className="space-y-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-sm font-black uppercase tracking-wide text-neutral-200">{field.label}</h3>
-                        <p className="text-sm font-semibold text-neutral-500">
+                        <h3 className="text-sm font-black uppercase tracking-wide text-slate-800">{field.label}</h3>
+                        <p className="text-sm font-semibold text-slate-500">
                           Most selected: {field.mostSelected.option} ({field.mostSelected.count})
                         </p>
                       </div>
-                      <span className="rounded-full border border-neutral-700 px-3 py-1 text-xs font-black text-neutral-300">
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-black text-slate-600">
                         Select
                       </span>
                     </div>
 
-                    <div className="h-64 rounded-lg border border-neutral-800 bg-[#181915] p-3">
+                    <div className="h-64 rounded-lg border border-slate-200 bg-slate-50 p-3">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={chartData} layout="vertical" margin={{ left: 18, right: 18 }}>
-                          <CartesianGrid stroke="#33342f" horizontal={false} />
+                          <CartesianGrid stroke="#e2e8f0" horizontal={false} />
                           <XAxis type="number" hide />
-                          <YAxis dataKey="option" type="category" tick={{ fill: "#d4d4d4", fontSize: 12 }} width={92} />
+                          <YAxis dataKey="option" type="category" tick={{ fill: "#475569", fontSize: 12 }} width={92} />
                           <Tooltip
-                            cursor={{ fill: "#242520" }}
-                            contentStyle={{ background: "#242520", border: "1px solid #52524b", borderRadius: 8 }}
+                            cursor={{ fill: "#e0f2fe" }}
+                            contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 8 }}
                           />
                           <Bar dataKey="count" radius={[0, 6, 6, 0]} />
                         </BarChart>
@@ -145,14 +145,14 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
                     <div className="space-y-3">
                       {chartData.map((item) => (
                         <div key={item.option} className="grid grid-cols-[110px_1fr_32px] items-center gap-3 text-sm">
-                          <span className="truncate font-bold text-neutral-300">{item.option}</span>
-                          <div className="h-2 overflow-hidden rounded-full bg-neutral-800">
+                          <span className="truncate font-bold text-slate-600">{item.option}</span>
+                          <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                             <div
                               className="h-full rounded-full"
                               style={{ width: `${(item.count / max) * 100}%`, backgroundColor: item.fill }}
                             />
                           </div>
-                          <span className="text-right font-black text-neutral-200">{item.count}</span>
+                          <span className="text-right font-black text-slate-700">{item.count}</span>
                         </div>
                       ))}
                     </div>
@@ -163,16 +163,16 @@ export const AnalyticsPage = ({ slug, onSelectSlug }: { slug: string; onSelectSl
 
             <section className="grid gap-4 lg:grid-cols-2">
               {analytics.numberAverages.map((field) => (
-                <Card key={field.fieldName} className="flex flex-col gap-4 bg-[#272925] sm:flex-row sm:items-center">
-                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-3xl font-black text-white">
+                <Card key={field.fieldName} className="flex flex-col gap-4 border-amber-100 bg-amber-50/60 sm:flex-row sm:items-center">
+                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-3xl font-black text-amber-800">
                     {field.average}
                   </div>
                   <div>
-                    <h3 className="text-sm font-black uppercase text-neutral-200">{field.label} Average</h3>
-                    <p className="text-sm font-semibold text-neutral-400">
+                    <h3 className="text-sm font-black uppercase text-slate-800">{field.label} Average</h3>
+                    <p className="text-sm font-semibold text-slate-600">
                       {field.count} numeric responses, average value {field.average}
                     </p>
-                    <p className="text-sm font-bold text-lime-400">Calculated dynamically by Express</p>
+                    <p className="text-sm font-bold text-emerald-700">Calculated dynamically by Express</p>
                   </div>
                 </Card>
               ))}

@@ -4,14 +4,14 @@ import { Loader2 } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-100 disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary: "border border-blue-500/80 bg-blue-600/35 text-blue-100 shadow-sm hover:bg-blue-600/50",
-        secondary: "border border-neutral-600 bg-neutral-900/20 text-neutral-100 hover:bg-neutral-800",
-        ghost: "text-neutral-200 hover:bg-neutral-800",
-        danger: "border border-rose-500/70 bg-rose-600/30 text-rose-100 hover:bg-rose-600/45",
+        primary: "border border-sky-700 bg-sky-700 text-white shadow-sm shadow-sky-900/15 hover:bg-sky-800",
+        secondary: "border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-sky-200 hover:bg-sky-50 hover:text-sky-800",
+        ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
+        danger: "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100",
       },
       size: {
         default: "px-4 py-2",

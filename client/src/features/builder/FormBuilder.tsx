@@ -98,9 +98,9 @@ const flattenErrors = (errors: Record<string, unknown>) => {
 };
 
 const typePill = {
-  text: "bg-amber-500/20 text-amber-300",
-  number: "bg-lime-500/20 text-lime-300",
-  select: "bg-blue-500/20 text-blue-300",
+  text: "bg-amber-100 text-amber-700",
+  number: "bg-emerald-100 text-emerald-700",
+  select: "bg-sky-100 text-sky-700",
 };
 
 export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }) => {
@@ -132,10 +132,10 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
 
   return (
     <div className="animate-fade-up">
-      <header className="flex flex-col gap-3 border-b border-neutral-800 bg-[#2b2c28] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white/80 px-6 py-5 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-black text-white">Form builder</h2>
-          <p className="text-sm font-semibold text-neutral-400">Add fields and save to generate a shareable link</p>
+          <h2 className="text-2xl font-black text-slate-950">Form builder</h2>
+          <p className="text-sm font-semibold text-slate-500">Add fields and save to generate a shareable link</p>
         </div>
       </header>
 
@@ -145,7 +145,7 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
         onSubmit={(values) => mutation.mutate(toPayload(values))}
       >
         {(formik) => (
-          <form id="form-builder" onSubmit={formik.handleSubmit} className="mx-auto max-w-5xl space-y-4 p-5">
+          <form id="form-builder" onSubmit={formik.handleSubmit} className="mx-auto max-w-5xl space-y-4 p-6">
             <div className="flex justify-end gap-2">
               <Button type="button" variant="secondary" onClick={() => setShowPreview((current) => !current)}>
                 {showPreview ? "Hide preview" : "Preview"}
@@ -168,24 +168,24 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
             </div>
 
             {showPreview ? (
-              <Card className="space-y-4 border-blue-500/40">
+              <Card className="space-y-4 border-sky-200 bg-sky-50/60">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-wide text-blue-300">Live preview</p>
-                  <h3 className="mt-1 text-xl font-black text-white">{formik.values.title || "Untitled form"}</h3>
-                  <p className="text-sm font-semibold text-neutral-400">
+                  <p className="text-xs font-black uppercase tracking-wide text-sky-700">Live preview</p>
+                  <h3 className="mt-1 text-xl font-black text-slate-950">{formik.values.title || "Untitled form"}</h3>
+                  <p className="text-sm font-semibold text-slate-500">
                     {formik.values.description || "Your form description will appear here."}
                   </p>
                 </div>
                 {formik.values.fields.length === 0 ? (
-                  <p className="rounded-md border border-dashed border-neutral-700 px-4 py-6 text-center text-sm font-semibold text-neutral-400">
+                  <p className="rounded-md border border-dashed border-slate-300 bg-white/70 px-4 py-6 text-center text-sm font-semibold text-slate-500">
                     Add at least one field to preview the public form.
                   </p>
                 ) : (
                   <div className="grid gap-3">
                     {formik.values.fields.map((field, index) => (
                       <label key={`${field.name}-${index}`} className="space-y-2">
-                        <span className="text-sm font-bold text-neutral-300">
-                          {field.label || `Field ${index + 1}`} {field.required ? <span className="text-rose-300">*</span> : null}
+                        <span className="text-sm font-bold text-slate-700">
+                          {field.label || `Field ${index + 1}`} {field.required ? <span className="text-rose-500">*</span> : null}
                         </span>
                         {field.type === "select" ? (
                           <Select disabled value="">
@@ -226,7 +226,7 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
               {(helpers) => (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-sm font-black uppercase text-neutral-400">Fields</h3>
+                    <h3 className="text-sm font-black uppercase text-slate-500">Fields</h3>
                     <Button
                       type="button"
                       variant="secondary"
@@ -245,22 +245,22 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
 
                     return (
                       <Card key={index} className="space-y-4">
-                        <div className="flex items-center justify-between gap-3 rounded-lg border border-neutral-700 bg-[#2a2b27] px-3 py-2">
+                        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                           <div className="flex min-w-0 items-center gap-3">
                             <span className={`rounded-full px-3 py-1 text-xs font-black ${typePill[field.type]}`}>
                               {field.type}
                             </span>
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-black text-white">{field.label || `Field ${index + 1}`}</p>
-                              <p className="truncate text-xs font-semibold text-neutral-400">
+                              <p className="truncate text-sm font-black text-slate-950">{field.label || `Field ${index + 1}`}</p>
+                              <p className="truncate text-xs font-semibold text-slate-500">
                                 {field.required ? "Required" : "Optional"}
-                                {field.type === "number" ? " · numeric" : ""}
-                                {field.type === "select" ? ` · Options: ${field.optionsText || "none"}` : ""}
+                                {field.type === "number" ? " - numeric" : ""}
+                                {field.type === "select" ? ` - Options: ${field.optionsText || "none"}` : ""}
                               </p>
                             </div>
                           </div>
                           <div className="flex items-center gap-1">
-                            <GripVertical className="h-4 w-4 text-neutral-400" />
+                            <GripVertical className="h-4 w-4 text-slate-400" />
                           <Button
                             type="button"
                             variant="ghost"
@@ -323,7 +323,7 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
                             </FieldShell>
                           ) : null}
                           <div className="flex flex-wrap items-end gap-4 pb-2">
-                            <label className="flex items-center gap-2 text-sm font-semibold text-neutral-300">
+                            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
                               <input
                                 type="checkbox"
                                 name={`${prefix}.required`}
@@ -333,7 +333,7 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
                               Required
                             </label>
                             {field.type === "select" ? (
-                              <label className="flex items-center gap-2 text-sm font-semibold text-neutral-300">
+                              <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
                                 <input
                                   type="checkbox"
                                   name={`${prefix}.multiple`}
@@ -350,7 +350,7 @@ export const FormBuilder = ({ onCreated }: { onCreated: (slug: string) => void }
                   })}
                   {formik.values.fields.length === 0 ? (
                     <Card className="border-dashed text-center">
-                      <p className="text-sm font-semibold text-neutral-400">
+                      <p className="text-sm font-semibold text-slate-500">
                         No fields in this draft. Add a text, number, or select field before saving.
                       </p>
                     </Card>
